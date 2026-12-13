@@ -23,6 +23,10 @@ export function DeskEnvironment({ deskGroupRef }: DeskEnvironmentProps) {
       data-scene-layer="desk-environment"
       className="pointer-events-none absolute inset-0 z-20 hidden select-none lg:block"
     >
+      <div
+        data-desk-entrance
+        className="pointer-events-none absolute inset-0 motion-safe:opacity-0 will-change-transform"
+      >
       {/* Desk, laptop & books anchor (with attached floor shadows inside its frame) */}
       <div
         data-prop="desk"
@@ -97,7 +101,7 @@ export function DeskEnvironment({ deskGroupRef }: DeskEnvironmentProps) {
         {/* Subtle warm light cone beneath the shade */}
         <div
           aria-hidden="true"
-          className="absolute top-[36%] -left-[22%] h-[180px] w-[180px] rounded-full bg-[radial-gradient(circle,rgba(255,252,236,0.62)_0%,rgba(250,248,242,0)_72%)]"
+          className="absolute top-[36%] -left-[22%] h-[180px] w-[180px] rounded-full bg-[radial-gradient(circle,rgba(255,248,214,0.72)_0%,rgba(244,237,216,0)_72%)]"
         />
         {/* Tight contact shadow beneath lamp base on the top book (cast slightly right) */}
         <div
@@ -213,6 +217,7 @@ export function DeskEnvironment({ deskGroupRef }: DeskEnvironmentProps) {
           fetchPriority="high"
           className="relative z-10 h-auto w-full object-contain"
         />
+      </div>
       </div>
     </div>
   );

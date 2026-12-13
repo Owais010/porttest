@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --ivory-bg: #faf8f2;
+  --ivory-bg: #f4edd8;
   --sage-circle: #c4deb8;
   --forest-green: #2c4926;
   --brush-green: #45983a;
@@ -28,7 +28,6 @@
   html {
     background-color: var(--ivory-bg);
     color: var(--ink-black);
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -52,14 +51,34 @@
   }
 }
 
+/* Warm goldenish off-white sunlit paper canvas */
+.warm-paper-bg {
+  background-color: var(--ivory-bg);
+  background-image:
+    radial-gradient(
+      ellipse 78% 66% at 18% 14%,
+      rgba(253, 248, 229, 0.88) 0%,
+      rgba(247, 239, 214, 0.38) 54%,
+      rgba(238, 227, 194, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 68% 60% at 84% 82%,
+      rgba(235, 222, 182, 0.56) 0%,
+      rgba(244, 237, 216, 0) 74%
+    ),
+    linear-gradient(180deg, #f8f2e0 0%, #f3ebd3 56%, #ede1bf 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
 /* Optical liquid-glass floating navbar with beveled edges and multi-angle reflections */
 .liquid-glass-nav {
   background: linear-gradient(
     165deg,
-    rgba(255, 255, 255, 0.84) 0%,
-    rgba(250, 248, 242, 0.36) 38%,
-    rgba(232, 242, 226, 0.32) 72%,
-    rgba(255, 255, 255, 0.72) 100%
+    rgba(255, 253, 245, 0.84) 0%,
+    rgba(247, 240, 218, 0.4) 38%,
+    rgba(230, 240, 222, 0.34) 72%,
+    rgba(255, 253, 245, 0.72) 100%
   );
   border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow:
@@ -121,6 +140,114 @@
   will-change: transform;
 }
 
+/* Smooth Scene 02 wrist & pen-play idle motion pivoting cleanly inside the bracelet */
+@keyframes hand-pen-play-s2 {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(1.5deg);
+    animation-timing-function: ease-in-out;
+  }
+  12% {
+    transform: translate3d(0, 0, 0) rotate(1.5deg);
+    animation-timing-function: cubic-bezier(0.37, 0, 0.18, 1);
+  }
+  50% {
+    transform: translate3d(0, 0, 0) rotate(-8.5deg);
+    animation-timing-function: ease-in-out;
+  }
+  62% {
+    transform: translate3d(0, 0, 0) rotate(-8.5deg);
+    animation-timing-function: cubic-bezier(0.37, 0, 0.18, 1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(1.5deg);
+  }
+}
+
+.animate-hand-idle-s2 {
+  animation: hand-pen-play-s2 2.6s infinite;
+  transform-origin: 17.78% 18.28%;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+@keyframes leaf-breeze-top {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(2px, 1px, 0) rotate(1.1deg);
+  }
+}
+
+@keyframes leaf-breeze-bottom {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(2px, -1px, 0) rotate(-1.1deg);
+  }
+}
+
+.animate-leaf-sway-top {
+  animation: leaf-breeze-top 5.8s ease-in-out infinite;
+  transform-origin: 8% 0%;
+  will-change: transform;
+}
+
+.animate-leaf-sway-bottom {
+  animation: leaf-breeze-bottom 6.2s ease-in-out infinite;
+  transform-origin: 0% 100%;
+  will-change: transform;
+}
+
+/* Gentle organic multi-phase drift for Scene 02 designer & AI mascot charms */
+@keyframes charm-float-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(5px, -9px, 0) rotate(3deg);
+  }
+}
+
+@keyframes charm-float-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(7deg);
+  }
+  50% {
+    transform: translate3d(-6px, -8px, 0) rotate(-3deg);
+  }
+}
+
+@keyframes charm-float-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(4px, 7px, 0) rotate(5deg);
+  }
+}
+
+.animate-charm-float-a {
+  animation: charm-float-a 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-charm-float-b {
+  animation: charm-float-b 6.4s ease-in-out 0.8s infinite;
+  will-change: transform;
+}
+
+.animate-charm-float-c {
+  animation: charm-float-c 7.1s ease-in-out 1.4s infinite;
+  will-change: transform;
+}
+
 @keyframes steam-rise-1 {
   0% {
     transform: translate3d(0, 4px, 0) scaleX(0.95) scaleY(0.9);
@@ -175,7 +302,13 @@
     scroll-behavior: auto;
   }
 
-  .animate-hand-idle {
+  .animate-hand-idle,
+  .animate-hand-idle-s2,
+  .animate-leaf-sway-top,
+  .animate-leaf-sway-bottom,
+  .animate-charm-float-a,
+  .animate-charm-float-b,
+  .animate-charm-float-c {
     animation: none;
     transform: none;
   }
