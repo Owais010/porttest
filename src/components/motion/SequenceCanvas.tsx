@@ -270,14 +270,14 @@ export const SequenceCanvas = forwardRef<
           ref={idleHandRef}
           src="/assets/scene-02/mascot-s2-hand.webp"
           alt=""
-          width={180}
-          height={186}
+          width={204}
+          height={121}
           onLoad={() => drawFrame(lastProgressRef.current)}
           style={{
-            left: "40.000%",
-            top: "44.531%",
-            width: "13.636%",
-            height: "14.531%",
+            left: "43.561%",
+            top: "20.078%",
+            width: "15.455%",
+            height: "9.453%",
           }}
           className="pointer-events-none absolute z-20 block select-none object-contain"
         />

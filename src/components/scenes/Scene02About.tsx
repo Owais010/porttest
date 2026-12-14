@@ -75,14 +75,14 @@ export function Scene02About({
                   src="/assets/scene-02/mascot-s2-hand.webp"
                   alt=""
                   aria-hidden="true"
-                  width={180}
-                  height={186}
+                  width={204}
+                  height={121}
                   loading="lazy"
                   style={{
-                    left: "40.000%",
-                    top: "44.531%",
-                    width: "13.636%",
-                    height: "14.531%",
+                    left: "43.561%",
+                    top: "20.078%",
+                    width: "15.455%",
+                    height: "9.453%",
                   }}
                   className="animate-hand-idle-s2 pointer-events-none absolute z-20 block select-none object-contain"
                 />

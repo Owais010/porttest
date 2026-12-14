@@ -43,6 +43,8 @@ export interface ExperienceSectionContent {
     eyebrow: string;
     heading: string;
     note: string;
+    availability: string;
+    location: string;
     email: string;
     github: string;
     linkedin: string;
@@ -215,7 +217,9 @@ export const EXPERIENCE_CONTENT: ExperienceSectionContent = {
   contact: {
     eyebrow: "Contact",
     heading: "Let’s Build Something.",
-    note: "Open to AI engineering, backend/full-stack roles, and thoughtful collaborations.",
+    note: "Open to AI engineering, backend/full-stack roles, and thoughtful collaborations where systems architecture meets craft.",
+    availability: "Available for AI Engineering & Full-Stack Roles",
+    location: "Hyderabad, India · Remote-friendly",
     email: "owaiseuddin5@gmail.com",
     github: "https://github.com/Owais010",
     linkedin: "https://www.linkedin.com/in/mir-owaiseuddin-baseer-83ab24326/",

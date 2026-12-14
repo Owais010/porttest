@@ -12,6 +12,7 @@ import {
   type ExperienceChapter,
 } from "@/data/experience";
 import { BrushUnderline } from "./EditorialVectors";
+import { Scene05Contact } from "./Scene05Contact";
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, MotionPathPlugin, useGSAP);
 
@@ -300,8 +301,11 @@ function ChapterCard({
  * and a left-edge ink rail on mobile.
  */
 export function Scene04Experience() {
+  const rootRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const finaleStageRef = useRef<HTMLDivElement>(null);
+  const contactWallRef = useRef<HTMLElement>(null);
 
   useGSAP(
     () => {
@@ -421,6 +425,74 @@ export function Scene04Experience() {
               },
             });
           });
+
+          // Finale rising dark blurred glass wall covering full screen over "Still learning" trail
+          if (finaleStageRef.current && contactWallRef.current) {
+            gsap.set(contactWallRef.current, { y: 0, yPercent: 100 });
+            gsap.set("[data-contact-mascot]", { y: 34, autoAlpha: 0.72 });
+            gsap.set("[data-contact-stagger]", { y: 20, autoAlpha: 0 });
+            gsap.set("#contact [data-draw-underline]", { drawSVG: "0% 0%" });
+
+            const wallTl = gsap.timeline({
+              scrollTrigger: {
+                id: "contact-wall",
+                trigger: finaleStageRef.current,
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 0.45,
+                onUpdate: (self) => {
+                  window.dispatchEvent(
+                    new CustomEvent("portfolio:section-change", {
+                      detail: {
+                        section: self.progress >= 0.4 ? "contact" : "experience",
+                      },
+                    })
+                  );
+                },
+                onLeaveBack: () => {
+                  window.dispatchEvent(
+                    new CustomEvent("portfolio:section-change", {
+                      detail: { section: "experience" },
+                    })
+                  );
+                },
+              },
+            });
+
+            wallTl
+              .to(
+                contactWallRef.current,
+                { yPercent: 0, duration: 0.72, ease: "power2.inOut" },
+                0
+              )
+              .to(
+                "[data-contact-mascot]",
+                { y: 0, autoAlpha: 1, duration: 0.56, ease: "power3.out" },
+                0.14
+              )
+              .to(
+                "[data-contact-stagger]",
+                {
+                  y: 0,
+                  autoAlpha: 1,
+                  duration: 0.42,
+                  stagger: 0.055,
+                  ease: "power3.out",
+                },
+                0.22
+              )
+              .to(
+                "#contact [data-draw-underline]",
+                {
+                  drawSVG: "0% 100%",
+                  duration: 0.36,
+                  stagger: 0.05,
+                  ease: "power2.out",
+                },
+                0.38
+              )
+              .to({}, { duration: 0.28 }, 0.72);
+          }
         }
       );
 
@@ -502,35 +574,39 @@ export function Scene04Experience() {
         },
       });
 
-      ScrollTrigger.create({
-        trigger: "#contact",
-        start: "top 72%",
-        onEnter: () => {
-          window.dispatchEvent(
-            new CustomEvent("portfolio:section-change", {
-              detail: { section: "contact" },
-            })
-          );
-        },
-        onLeaveBack: () => {
-          window.dispatchEvent(
-            new CustomEvent("portfolio:section-change", {
-              detail: { section: "experience" },
-            })
-          );
-        },
+      // Mobile / reduced-motion Contact active nav sync
+      mm.add("(max-width: 1023px), (prefers-reduced-motion: reduce)", () => {
+        ScrollTrigger.create({
+          trigger: "#contact",
+          start: "top 72%",
+          onEnter: () => {
+            window.dispatchEvent(
+              new CustomEvent("portfolio:section-change", {
+                detail: { section: "contact" },
+              })
+            );
+          },
+          onLeaveBack: () => {
+            window.dispatchEvent(
+              new CustomEvent("portfolio:section-change", {
+                detail: { section: "experience" },
+              })
+            );
+          },
+        });
       });
     },
-    { scope: sectionRef }
+    { scope: rootRef }
   );
 
   return (
-    <section
-      id="experience"
-      ref={sectionRef}
-      aria-label="Experience"
-      className="relative w-full overflow-hidden border-t border-[#2c4926]/10 bg-transparent pt-24 pb-20 sm:pt-28 sm:pb-24"
-    >
+    <div ref={rootRef} className="relative w-full overflow-x-clip">
+      <section
+        id="experience"
+        ref={sectionRef}
+        aria-label="Experience"
+        className="relative w-full overflow-x-clip border-t border-[#2c4926]/10 bg-transparent pt-24 pb-8 sm:pt-28 sm:pb-10"
+      >
       {/* Smooth top wash dissolving from Scene 03 floor */}
       <div
         aria-hidden="true"
@@ -718,66 +794,53 @@ export function Scene04Experience() {
           </div>
         </div>
       </div>
+      </section>
 
-      {/* Continuous Green Ink Trail Flowing Into Contact Section */}
-      <div className="relative z-10 mx-auto mt-4 flex flex-col items-center px-6 text-center">
-        <div
-          aria-hidden="true"
-          className="h-14 w-[3px] bg-gradient-to-b from-[#45983a] via-[#45983a]/70 to-[#45983a]/30"
-        />
-        <p className="mt-4 text-sm font-extrabold italic tracking-[-0.01em] text-[#141414] sm:text-base">
-          {EXPERIENCE_CONTENT.closingPrimary}
-        </p>
-        <p className="mt-1 text-xs font-medium italic text-[#2c4926]/82 sm:text-sm">
-          {EXPERIENCE_CONTENT.closingSecondary}
-        </p>
-        <div
-          aria-hidden="true"
-          className="mt-4 h-16 w-[2.5px] border-l-[2.5px] border-dashed border-[#45983a]/60"
-        />
-      </div>
-
-      {/* Contact Section directly fed by the green trail */}
-      <footer
-        id="contact"
-        aria-label="Contact Owais"
-        className="relative z-10 mx-auto mt-2 max-w-2xl px-6 pt-4 pb-10 text-center"
+      {/* Full-screen Dark Blurred Glass Wall Finale rising over "Still learning" trail */}
+      <div
+        ref={finaleStageRef}
+        className="relative z-20 w-full lg:h-[215dvh]"
       >
-        <span className="text-[10.5px] font-bold tracking-[0.22em] text-[#45983a] uppercase">
-          {EXPERIENCE_CONTENT.contact.eyebrow}
-        </span>
-        <h3 className="mt-2 text-[clamp(2rem,4.5vw,3.1rem)] leading-tight font-extrabold italic tracking-[-0.03em] text-[#141414]">
-          {EXPERIENCE_CONTENT.contact.heading}
-        </h3>
-        <p className="mx-auto mt-2.5 max-w-[44ch] text-sm leading-relaxed text-[#242621]/85 sm:text-[0.98rem]">
-          {EXPERIENCE_CONTENT.contact.note}
-        </p>
+        <div className="relative w-full lg:sticky lg:top-0 lg:h-dvh lg:overflow-hidden">
+          {/* Background canvas behind the glass wall: Continuous Green Ink Trail + Closing Words */}
+          <div className="relative z-10 flex w-full flex-col items-center justify-center px-6 pt-6 pb-20 text-center lg:h-full lg:py-0">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-[-4%] left-[-4%] hidden w-[clamp(170px,20vw,280px)] opacity-75 lg:block"
+            >
+              <img
+                src="/assets/scene-01/leaves-bottom-left.webp"
+                alt=""
+                width={947}
+                height={659}
+                loading="lazy"
+                className="animate-leaf-sway-bottom block h-auto w-full object-contain"
+              />
+            </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-[-4%] bottom-[8%] hidden h-[40vh] w-[34vw] rounded-full bg-[radial-gradient(circle,rgba(196,222,184,0.3)_0%,rgba(196,222,184,0)_72%)] blur-2xl lg:block"
+            />
 
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href={`mailto:${EXPERIENCE_CONTENT.contact.email}`}
-            className="inline-flex items-center gap-2 rounded-full border-2 border-[#141414] bg-[#141414] px-5 py-2.5 text-xs font-bold tracking-wide text-[#fbf8ec] transition-colors hover:bg-[#2c4926]"
-          >
-            <span>{EXPERIENCE_CONTENT.contact.email}</span>
-          </a>
-          <a
-            href={EXPERIENCE_CONTENT.contact.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#141414] bg-[#fbf8ec] px-4 py-2.5 text-xs font-bold text-[#141414] transition-colors hover:bg-[#c9e4b2]"
-          >
-            <span>GitHub ↗</span>
-          </a>
-          <a
-            href={EXPERIENCE_CONTENT.contact.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#141414] bg-[#c9e4b2] px-4 py-2.5 text-xs font-bold text-[#141414] transition-colors hover:bg-[#b5d89a]"
-          >
-            <span>LinkedIn ↗</span>
-          </a>
+            <div
+              aria-hidden="true"
+              className="h-24 w-[3px] bg-gradient-to-b from-[#45983a] via-[#45983a]/75 to-[#45983a]/35"
+            />
+            <p className="mt-5 text-lg font-extrabold italic tracking-[-0.02em] text-[#141414] sm:text-xl lg:text-2xl">
+              {EXPERIENCE_CONTENT.closingPrimary}
+            </p>
+            <p className="mt-1.5 text-sm font-medium italic text-[#2c4926]/85 sm:text-base">
+              {EXPERIENCE_CONTENT.closingSecondary}
+            </p>
+            <div
+              aria-hidden="true"
+              className="mt-5 h-28 w-[2.5px] border-l-[2.5px] border-dashed border-[#45983a]/65"
+            />
+          </div>
+
+          <Scene05Contact contactWallRef={contactWallRef} />
         </div>
-      </footer>
-    </section>
+      </div>
+    </div>
   );
 }

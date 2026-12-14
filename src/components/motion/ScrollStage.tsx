@@ -93,8 +93,8 @@ export function ScrollStage() {
 
             const currentStemX = seqLeft0 + seqW * SEQ_STEM_X;
 
-            // Scene 02 destination: left side in front of sage circle
-            const targetStemX2 = Math.max(seqW * 0.36, stageRect.width * 0.245);
+            // Scene 02 destination: left side in front of sage circle, clearing right-column copy
+            const targetStemX2 = Math.max(seqW * 0.31, stageRect.width * 0.212);
             const deltaX2 = targetStemX2 - currentStemX;
             const deltaY2 = Math.round(stageRect.height * 0.014);
 
@@ -251,7 +251,7 @@ export function ScrollStage() {
             .to(
               sageBackdropRef.current,
               {
-                left: "25.5%",
+                left: "22.2%",
                 top: "49%",
                 scale: 1.03,
                 duration: 0.32,

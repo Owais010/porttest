@@ -225,6 +225,22 @@ export function Navbar() {
       return;
     }
 
+    if (item.id === "contact") {
+      const contactTrigger = ScrollTrigger.getById("contact-wall");
+      if (contactTrigger) {
+        if (prefersReducedMotion) {
+          window.scrollTo(0, contactTrigger.end);
+          return;
+        }
+        gsap.to(window, {
+          duration: 1.05,
+          scrollTo: { y: contactTrigger.end, autoKill: true },
+          ease: "power3.inOut",
+        });
+        return;
+      }
+    }
+
     const target = document.querySelector(item.href);
     if (!target) return;
 

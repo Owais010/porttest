@@ -10,6 +10,7 @@ import {
   Scene01Backdrop,
 } from "./EditorialVectors";
 import { DeskEnvironment } from "./DeskEnvironment";
+import { PixelRoleMorph } from "./PixelRoleMorph";
 
 gsap.registerPlugin(DrawSVGPlugin, useGSAP);
 
@@ -109,6 +110,7 @@ export function Scene01Hero({
             attr: { "stroke-dashoffset": 108 },
           });
           gsap.set("[data-hero-im]", { y: 10, autoAlpha: 0 });
+          gsap.set("[data-hero-role]", { y: 8, autoAlpha: 0 });
           gsap.set("[data-hero-underline]", { autoAlpha: 1 });
           gsap.set("[data-draw-underline]", { drawSVG: "0% 0%" });
           gsap.set("[data-sage-entrance]", {
@@ -223,6 +225,17 @@ export function Scene01Hero({
                 ease: "power3.out",
               },
               0.12
+            )
+            // 7. Subtitle role appears beneath the green underline ready for pixel morph
+            .to(
+              "[data-hero-role]",
+              {
+                y: 0,
+                autoAlpha: 1,
+                duration: 0.55,
+                ease: "power2.out",
+              },
+              0.72
             );
 
           if (window.scrollY > 12) {
@@ -418,6 +431,7 @@ export function Scene01Hero({
               </span>
             </span>
           </h1>
+          <PixelRoleMorph />
         </div>
 
         {/* Right Side: Grounded Mascot + Chair Positioning Container */}
